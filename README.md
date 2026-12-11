@@ -1,33 +1,34 @@
 # lerp
 
-A parameter between two values should stay on the segment. lerp refuses t outside 0 and 1.
+Linear interpolation that stays on the segment. `t` outside `[0, 1]` is an error, not an extrapolation.
 
-Field: Mathematics.
+```python
+import lerp
 
-## Run
-
+lerp.lerp(0.0, 10.0, 0.25)  # 2.5
+lerp.lerp(0.0, 10.0, 1.0)   # 10.0
+lerp.lerp(2.0, 5.0, 0.0)    # 2.0
 ```
-python lerp.py
-```
 
-## Output from this machine
+`python lerp.py` prints:
 
 ```
 2.5
 10.0
 ```
 
-## Test
+## What it does
+
+`a + (b - a) * t`. The endpoints are exact: `t=0` returns `a`, `t=1` returns `b`. `t=1.2` raises `ValueError`.
+
+## Run the tests
 
 ```
 python -m unittest test_lerp.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+Scalars only. No smoothstep, no vector lerp. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
