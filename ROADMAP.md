@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_lerp.py` passes
 
 ## Later
-- [ ] Smoothstep
+- [x] Smoothstep
 - [ ] Lerp on vectors
 
 ## Not in this repository

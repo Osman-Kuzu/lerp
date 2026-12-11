@@ -14,5 +14,8 @@ class T(unittest.TestCase):
             m.lerp(0.0, 1.0, 1.2)
 
 
+    def test_smoothstep_mid(self):
+        self.assertAlmostEqual(m.smoothstep(0.0, 10.0, 0.5), 5.0)
+
 if __name__ == "__main__":
     unittest.main()

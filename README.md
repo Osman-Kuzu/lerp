@@ -32,3 +32,16 @@ python -m unittest test_lerp.py
 Scalars only. No smoothstep, no vector lerp. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python lerp.py 0 10 0.25
+```
+
+```
+2.5
+```
+
+No arguments still prints both examples above.
+
+`smoothstep(a, b, t)` uses `t^2 * (3 - 2t)` inside the same `[0, 1]` check. The midpoint stays the midpoint: `smoothstep(0, 10, 0.5)` is `5.0`.
